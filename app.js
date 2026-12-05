@@ -7,6 +7,7 @@ const posts = [
   { slug: "buffer-overflow", file: "posts/buffer-overflow.md" },
   { slug: "lumon-writeup", file: "posts/lumon-writeup.md" },
   { slug: "pitre-sync-test", file: "posts/pitre-sync-test.md" },
+  { slug: "review-001", file: "posts/review-001.md" },
   { slug: "test-file", file: "posts/test-file.md" },
   { slug: "test", file: "posts/test.md" }
 ];

@@ -17,6 +17,16 @@
     <summary>A test post published from Pitre to check the sync workflow. Safe to delete.</summary>
   </entry>
   <entry>
+    <title>review 001</title>
+    <link href="https://yap.bellums.org/writing/#review-001"/>
+    <id>https://yap.bellums.org/writing/#review-001</id>
+    <updated>2026-12-05T00:00:00.000Z</updated>
+    <category term="news"/>
+    <category term="test"/>
+    <category term="review"/>
+    <summary>review of https://cybernews.com/security/encryption-warning-cloudflare/.</summary>
+  </entry>
+  <entry>
     <title>This is a test</title>
     <link href="https://yap.bellums.org/writing/#test-file"/>
     <id>https://yap.bellums.org/writing/#test-file</id>
