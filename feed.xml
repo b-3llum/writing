@@ -17,6 +17,13 @@
     <summary>A test post published from Pitre to check the sync workflow. Safe to delete.</summary>
   </entry>
   <entry>
+    <title>test-file-1</title>
+    <link href="https://yap.bellums.org/writing/#test-file"/>
+    <id>https://yap.bellums.org/writing/#test-file</id>
+    <updated>2026-12-05T00:00:00.000Z</updated>
+    <summary></summary>
+  </entry>
+  <entry>
     <title>Discord discussions and problem solving</title>
     <link href="https://yap.bellums.org/writing/#test"/>
     <id>https://yap.bellums.org/writing/#test</id>
