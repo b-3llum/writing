@@ -1,0 +1,65 @@
+# After a push that touches posts/, bring the rest of the site in step:
+# regenerate the `posts` array in app.js, rebuild feed.xml, bump the
+# app.js cache stamp in index.html, and commit that back to main.
+#
+# Its own commit doesn't trigger it again: pushes made with GITHUB_TOKEN
+# never start workflows, and the job also skips commits it made itself.
+name: Sync posts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "posts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-posts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.actor != 'github-actions[bot]' &&
+      !contains(github.event.head_commit.message, '[sync-posts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Regenerate the posts list and cache stamp
+        run: node tools/sync-posts.mjs
+
+      - name: Rebuild the feed
+        run: node tools/build-feed.mjs
+
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          git add app.js index.html feed.xml
+          if git diff --cached --quiet; then
+            echo "Nothing to sync."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync posts list, feed and cache stamp [sync-posts]"
+          # main may have moved while this ran: rebase once and retry.
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build by
+      # themselves; ask for one so the new app.js goes live.
+      - name: Request a Pages build
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages build request failed; the next push will deploy."

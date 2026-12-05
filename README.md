@@ -14,11 +14,17 @@ Published at <https://yap.bellums.org/writing/> and linked from
    `date` should be a real date (`September 10, 2026`); notes are sorted by it
    and grouped by year. Tags become the sidebar filter pills, and everything
    (title, description, tags, body) is searchable from the box on the index.
-3. Add the post file to the `posts` array in `app.js`.
+3. Push it to `main`. The "Sync posts" workflow
+   (`.github/workflows/sync-posts.yml`) then adds it to the `posts` array in
+   `app.js` (slug = file name), rebuilds `feed.xml`, bumps the `app.js`
+   cache stamp in `index.html`, and commits that back. Locally, the same is
+   `node tools/sync-posts.mjs && node tools/build-feed.mjs`.
 4. Markdown, LaTeX between `$...$` or `$$...$$`, fenced code blocks, tables,
    and regular Markdown images are supported. A literal dollar sign in prose
    is written `\$`.
-5. Regenerate the feed and bump the cache stamp before deploying:
+5. The workflow does this step for posts. When you change `styles.css`,
+   `theme.js`, or `app.js` by hand, still regenerate the feed and bump the
+   cache stamp before deploying:
 
    ```sh
    node tools/build-feed.mjs                 # rebuilds feed.xml from posts/
