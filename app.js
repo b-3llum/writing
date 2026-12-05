@@ -6,6 +6,7 @@ const posts = [
   { slug: "a-small-place-to-think", file: "posts/a-small-place-to-think.md" },
   { slug: "buffer-overflow", file: "posts/buffer-overflow.md" },
   { slug: "lumon-writeup", file: "posts/lumon-writeup.md" },
+  { slug: "pitre-sync-test", file: "posts/pitre-sync-test.md" },
   { slug: "test", file: "posts/test.md" }
 ];
 
