@@ -11,3 +11,6 @@ tags: writing
 This post has yet to be completed, but, the problems that I work on are hosted on [_Out of the Cave_](https://yap.bellums.org/out-of-the-cave/).
 
 >more to come.
+
+
+[zoom](https://psu.zoom.us/j/97410081194?pwd=n6vnNJBH5cL7ZIvtgH4PdaB02p7Req.1)
